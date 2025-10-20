@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  registry:
+    image: registry:2 # Dùng Docker Registry v2
+    container_name: local-registry # Tên container
+    ports:
+      - "5001:5000" # Port mapping từ container ra host
+    restart: unless-stopped # Tự động khởi động lại nếu container stop
+    environment:
+      REGISTRY_STORAGE_DELETE_ENABLED: "true" # Cho phép xóa image
+    volumes:
+      - registry_data:/var/lib/registry # Volume để lưu dữ liệu registry
+
+volumes:
+  registry_data:
+    # Volume để lưu dữ liệu registry sử dụng local driver
+    driver: local # Driver lưu trữ volume là local
